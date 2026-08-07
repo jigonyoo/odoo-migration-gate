@@ -1,5 +1,7 @@
 # odoo-migration-gate
 
+[![CI](https://github.com/jigonyoo/odoo-migration-gate/actions/workflows/ci.yml/badge.svg)](https://github.com/jigonyoo/odoo-migration-gate/actions/workflows/ci.yml)
+
 **A pre-load validation gate for ERP data migrations into Odoo: it checks legacy CSV exports against a declared model contract before any import runs, and blocks with a per-record work list instead of letting bad data land silently.**
 
 Runs offline. Python 3 standard library only. Zero runtime dependencies.
