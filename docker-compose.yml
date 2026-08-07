@@ -1,0 +1,20 @@
+services:
+  gate:
+    build: .
+    network_mode: none
+    command: ["python3", "-m", "odoo_migration_gate.run", "--contract", "data/contract.json", "--data-dir", "data/legacy_broken"]
+
+  gate-clean:
+    build: .
+    network_mode: none
+    command: ["python3", "-m", "odoo_migration_gate.run", "--contract", "data/contract.json", "--data-dir", "data/legacy_clean"]
+
+  test:
+    build: .
+    network_mode: none
+    command: ["python3", "-m", "pytest", "-q"]
+
+  demo:
+    build: .
+    network_mode: none
+    command: ["python3", "run_demo.py"]

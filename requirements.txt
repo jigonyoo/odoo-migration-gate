@@ -1,0 +1,4 @@
+# Runtime dependencies: none. This project is Python 3 standard library only.
+#
+# Dev-only, used by `make test`:
+pytest>=7.0

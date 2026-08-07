@@ -1,0 +1,11 @@
+external_id,invoice_ref,quantity,uom,price_unit,price_subtotal
+line_1,inv_1001,2,Units,300.00,600.00
+line_2,inv_1001,1,Units,600.00,600.00
+line_3,inv_1002,5,Units,100.00,500.00
+line_4,inv_1003,1,Units,300.00,300.00
+line_5,inv_1004,1,Pcs,250.00,250.00
+line_6,inv_1005,1,Units,800.00,800.00
+line_7,inv_1006,2,Units,300.00,600.00
+line_8,inv_1006,1,kg,300.00,300.00
+line_9,inv_1007,1,Units,100.00,100.00
+line_10,inv_ghost,1,Units,50.00,50.00

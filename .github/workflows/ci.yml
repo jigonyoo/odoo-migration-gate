@@ -1,0 +1,38 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: No-network guard
+        run: bash scripts/check_no_network.sh
+
+      - name: Run test suite
+        run: make test
+
+      - name: Broken export must be BLOCKED (non-zero exit)
+        run: |
+          if make gate; then
+            echo "expected 'make gate' to exit non-zero on the broken fixture" >&2
+            exit 1
+          fi
+          echo "confirmed: broken export was blocked"
+
+      - name: Clean export must pass (exit 0)
+        run: make gate-clean
+
+      - name: Demo output must be deterministic
+        run: bash scripts/verify_determinism.sh

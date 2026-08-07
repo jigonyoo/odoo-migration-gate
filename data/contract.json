@@ -1,0 +1,57 @@
+{
+  "company_currency": "USD",
+  "allowed_uom": ["Units", "Hours", "kg", "L"],
+  "arithmetic_tolerance_bps": 1,
+  "models": {
+    "res.partner": {
+      "source_file": "partners.csv",
+      "key_field": "external_id",
+      "fields": {
+        "external_id": { "type": "string", "required": true },
+        "name": { "type": "string", "required": true },
+        "email": { "type": "string", "required": false },
+        "is_company": { "type": "boolean", "required": false },
+        "vat": { "type": "string", "required": false }
+      }
+    },
+    "product.template": {
+      "source_file": "products.csv",
+      "key_field": "external_id",
+      "fields": {
+        "external_id": { "type": "string", "required": true },
+        "name": { "type": "string", "required": true },
+        "list_price": { "type": "float", "required": true },
+        "uom": { "type": "selection", "required": true, "allowed_ref": "allowed_uom" }
+      }
+    },
+    "account.move": {
+      "source_file": "invoices.csv",
+      "key_field": "external_id",
+      "fields": {
+        "external_id": { "type": "string", "required": true },
+        "partner_ref": { "type": "many2one", "required": true, "relation": "res.partner" },
+        "move_type": {
+          "type": "selection",
+          "required": true,
+          "allowed": ["out_invoice", "out_refund", "in_invoice", "in_refund"]
+        },
+        "invoice_date": { "type": "date", "required": true },
+        "currency": { "type": "string", "required": true },
+        "currency_rate": { "type": "float", "required": false },
+        "amount_total": { "type": "float", "required": true }
+      }
+    },
+    "account.move.line": {
+      "source_file": "invoice_lines.csv",
+      "key_field": "external_id",
+      "fields": {
+        "external_id": { "type": "string", "required": true },
+        "invoice_ref": { "type": "many2one", "required": true, "relation": "account.move" },
+        "quantity": { "type": "float", "required": true },
+        "uom": { "type": "selection", "required": true, "allowed_ref": "allowed_uom" },
+        "price_unit": { "type": "float", "required": true },
+        "price_subtotal": { "type": "float", "required": true }
+      }
+    }
+  }
+}

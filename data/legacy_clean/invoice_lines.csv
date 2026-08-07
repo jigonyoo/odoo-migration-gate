@@ -1,0 +1,6 @@
+external_id,invoice_ref,quantity,uom,price_unit,price_subtotal
+line_2001a,inv_2001,2,Units,300.00,600.00
+line_2001b,inv_2001,1,Units,600.00,600.00
+line_2002a,inv_2002,5,Units,100.00,500.00
+line_2003a,inv_2003,1,Units,-250.00,-250.00
+line_2004a,inv_2004,3,kg,100.00,300.00

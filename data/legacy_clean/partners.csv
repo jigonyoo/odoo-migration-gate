@@ -1,0 +1,4 @@
+external_id,name,email,is_company,vat
+p_acme,Acme Corp,billing@acme.com,true,US123456
+p_beta,Beta Industries,contact@beta.io,false,GB987654
+p_gamma,Gamma LLC,info@gamma.com,false,

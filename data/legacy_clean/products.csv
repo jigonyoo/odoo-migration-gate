@@ -1,0 +1,4 @@
+external_id,name,list_price,uom
+prod_widget,Widget,19.99,Units
+prod_hours,Consulting Hours,150.00,Hours
+prod_steel,Steel Sheet,42.50,kg

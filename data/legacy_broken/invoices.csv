@@ -1,0 +1,8 @@
+external_id,partner_ref,move_type,invoice_date,currency,currency_rate,amount_total
+inv_1001,p_acme,out_invoice,2026-01-15,USD,,1200.00
+inv_1002,p_beta,out_invoice,2026-02-10,EUR,,500.00
+inv_1003,p_ghost,out_invoice,2026-03-05,USD,,300.00
+inv_1004,p_beta,out_refund,2026-03-20,USD,,250.00
+inv_1005,p_acme,out_invoice,15/01/2026,USD,,800.00
+inv_1006,p_dup,out_invoice,2026-04-01,USD,,999.00
+inv_1007,p_acme,weird_type,2026-04-05,USD,,100.00
