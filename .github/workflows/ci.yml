@@ -36,3 +36,23 @@ jobs:
 
       - name: Demo output must be deterministic
         run: bash scripts/verify_determinism.sh
+
+      - name: Docker image builds, and the gate behaves the same inside it
+
+        run: |
+
+          docker build -t odoo-migration-gate:ci .
+
+          echo '--- clean fixture must PASS inside the image (exit 0) ---'
+
+          docker run --rm --network none odoo-migration-gate:ci python3 -m odoo_migration_gate.run --contract data/contract.json --data-dir data/legacy_clean --quiet
+
+          echo '--- broken fixture must be BLOCKED inside the image (non-zero) ---'
+
+          if docker run --rm --network none odoo-migration-gate:ci python3 -m odoo_migration_gate.run --contract data/contract.json --data-dir data/legacy_broken --quiet; then
+
+            echo 'FAIL: the gate passed a fixture it must block'; exit 1
+
+          fi
+
+          echo 'OK: image builds, runs with no network, and both gate outcomes hold'
